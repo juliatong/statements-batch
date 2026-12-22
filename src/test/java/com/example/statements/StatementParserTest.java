@@ -1,11 +1,15 @@
 package com.example.statements;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.Test;
+import org.xml.sax.SAXParseException;
 
 class StatementParserTest {
 
@@ -18,6 +22,18 @@ class StatementParserTest {
             assertThat(s.closingBalance()).isEqualByComparingTo(new BigDecimal("131250.75"));
             assertThat(s.entries()).isEqualTo(2);
         }
+    }
+
+    @Test
+    void rejectsDoctypeDeclarations() {
+        String xml = """
+                <!DOCTYPE Document>
+                <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08"/>
+                """;
+        InputStream in = new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8));
+
+        assertThatThrownBy(() -> new StatementParser().parse(in))
+                .isInstanceOf(SAXParseException.class);
     }
 
     @Test
