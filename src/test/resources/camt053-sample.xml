@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
+  <BkToCstmrStmt>
+    <GrpHdr><MsgId>STMT-20261221-0001</MsgId><CreDtTm>2026-12-21T23:05:00</CreDtTm></GrpHdr>
+    <Stmt>
+      <Id>20261221-001</Id>
+      <Acct><Id><IBAN>GB33BUKB20201555555555</IBAN></Id><Ccy>SGD</Ccy></Acct>
+      <Bal><Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp><Amt Ccy="SGD">125000.00</Amt><CdtDbtInd>CRDT</CdtDbtInd></Bal>
+      <Bal><Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp><Amt Ccy="SGD">131250.75</Amt><CdtDbtInd>CRDT</CdtDbtInd></Bal>
+      <Ntry><Amt Ccy="SGD">8000.00</Amt><CdtDbtInd>CRDT</CdtDbtInd></Ntry>
+      <Ntry><Amt Ccy="SGD">1749.25</Amt><CdtDbtInd>DBIT</CdtDbtInd></Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>
